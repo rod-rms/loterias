@@ -65,6 +65,12 @@ function overdueNoticeAllowed(lastNoticeMs, nowMs) {
 }
 // END overdue-message
 
+// Assigned and mentioned only when the issue is created (the repository has no watchers). The mention marker is
+// shared with the failure-alert step in data-update.yml, which counts it for its once-per-24 h limit.
+// Kept outside the shared overdue-message block: the Worker copy is intentionally unchanged.
+const NOTIFY_LOGIN = "rod-rms";
+const MENTION_MARKER = "<!-- data-update-mention -->";
+
 async function ensureLabelExists(github, owner, repo) {
   try {
     await github.rest.issues.getLabel({ owner, repo, name: OVERDUE_ISSUE_LABEL });
@@ -95,7 +101,14 @@ async function overdueAlert({ github, context, entries, now = new Date() }) {
   const { data: openIssues } = await github.rest.issues.listForRepo({ owner, repo, state: "open", labels: OVERDUE_ISSUE_LABEL });
 
   if (openIssues.length === 0) {
-    await github.rest.issues.create({ owner, repo, title: OVERDUE_ISSUE_TITLE, body, labels: [OVERDUE_ISSUE_LABEL] });
+    await github.rest.issues.create({
+      owner,
+      repo,
+      title: OVERDUE_ISSUE_TITLE,
+      body: `${body}\n\n${MENTION_MARKER}\n@${NOTIFY_LOGIN}`,
+      labels: [OVERDUE_ISSUE_LABEL],
+      assignees: [NOTIFY_LOGIN],
+    });
     return { action: "created" };
   }
 
