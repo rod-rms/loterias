@@ -169,6 +169,35 @@ jobs:
             }
             await ensureLabelExists();
 
+            // Who gets interrupted. The repository has no watchers, so an issue without an assignee or a mention
+            // notifies nobody. Mentioned when the issue is created and then, while the failure persists, at most once
+            // per 24 h (not on every comment). The marker records when the last mention was posted.
+            const notifyLogin = "rod-rms";
+            const mentionMarker = "<!-- data-update-mention -->";
+            const mention = `${mentionMarker}\n@${notifyLogin}`;
+            const dayMs = 24 * 60 * 60 * 1000;
+
+            // Due only if the PUBLISHED status.json (default branch, not this run's possibly half-written workspace)
+            // shows no successful update/check for more than 24 h in some modality, and this issue carries no mention
+            // from the last 24 h. Any problem here only skips the mention; the failure comment is still posted.
+            async function repeatMentionDue(issue) {
+              try {
+                const { data: file } = await github.rest.repos.getContent({ owner: context.repo.owner, repo: context.repo.repo, path: "public/data/status.json" });
+                const status = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+                const lastSuccessMs = Math.min(
+                  ...["lotofacil", "megasena"].map((m) => Math.max(...[status[m].lastUpdatedAt, status[m].lastCheckedAt].map((v) => Date.parse(v) || 0))),
+                );
+                if (Date.now() - lastSuccessMs <= dayMs) return false;
+                const comments = await github.paginate(github.rest.issues.listComments, { owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number, per_page: 100 });
+                return [issue, ...comments]
+                  .filter((item) => (item.body || "").includes(mentionMarker))
+                  .every((item) => Date.now() - Date.parse(item.created_at) >= dayMs);
+              } catch (error) {
+                core.warning(`could not decide on a repeat mention: ${error.message}`);
+                return false;
+              }
+            }
+
             const { data: openIncidents } = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -177,19 +206,21 @@ jobs:
             });
 
             if (openIncidents.length > 0) {
+              const repeat = await repeatMentionDue(openIncidents[0]);
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: openIncidents[0].number,
-                body,
+                body: repeat ? `${mention} a atualização está sem sucesso há mais de 24 h.\n\n${body}` : body,
               });
             } else {
               await github.rest.issues.create({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 title,
-                body,
+                body: `${mention}\n\n${body}`,
                 labels: [label],
+                assignees: [notifyLogin],
               });
             }
 
