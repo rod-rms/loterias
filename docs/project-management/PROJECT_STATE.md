@@ -5,10 +5,10 @@
 
 | Campo | Valor |
 |---|---|
-| Última revisão | 2026-11-11 |
+| Última revisão | 2026-12-02 (incidente `DATA-002`, datasets e dívida técnica; demais seções não reauditadas) |
 | Repositório | https://github.com/rod-rms/loterias |
 | Produção | https://loterias-bkr.pages.dev/ |
-| `main` no momento da revisão | `db6d00196a79c0ffc81cea77f2be0812571e80ab` (tip antes do PR de protocolo ANL-001; o `main` real avança por commits automáticos de dataset) |
+| `main` no momento da revisão | `6dac4c1138b86cbc54871b8b244d53b3d3caa373` (o `main` real avança por commits automáticos de dataset e ledger) |
 | Versão em `package.json` | `1.3.0` |
 | Última release estável com tag | `v1.3.0` (2026-10-19), tag anotada no commit de merge do PR de release |
 
@@ -35,14 +35,16 @@
 - Identidade visual LotoAtlas (dark-first, tokens `brand.*`).
 - Dados pessoais somente locais; nenhuma conta, nenhum backend.
 
-## Datasets (lidos de `public/data/status.json` em 2026-10-17)
+## Datasets (lidos de `public/data/status.json` em 2026-12-02, após recuperação manual)
 
 | Modalidade | Último concurso | Data do sorteio | Status |
 |---|---|---|---|
-| Lotofácil | 3806 | 2026-10-16 | ok, 0 lacunas |
-| Mega-Sena | 3070 | 2026-10-14 | ok, 0 lacunas |
+| Lotofácil | 3843 | 2026-12-01 | ok, 0 lacunas |
+| Mega-Sena | 3093 | 2026-12-01 | ok, 0 lacunas |
 
-Estes números avançam sozinhos (commits `data: update lottery datasets` em `main`). **Sempre releia `public/data/status.json`.**
+Em condições normais estes números avançam sozinhos (commits `data: update lottery datasets` em `main`); **enquanto o incidente `DATA-002` estiver aberto, não avançam sem recuperação manual.** **Sempre releia `public/data/status.json`.**
+
+**Incidente DATA-002 em aberto (recorrência de 2026-11-28 a 2026-12-02):** a CAIXA responde HTTP 403 ao GitHub Actions; sem commit de dataset entre `d72825c` (11-28) e a recuperação manual `13568ce` (12-02). A execução agendada seguinte (12-02 23:22Z) voltou a falhar. Lotofácil 3842 e 3843 e Mega-Sena 3093 ficaram sem entradas no ledger prospectivo e **não podem ser preenchidos retroativamente** (`DEC-026`). A issue #58 não alertou o product owner. Detalhes em `ROADMAP.md` (`DATA-002`).
 
 **Incidente DATA-002 (2026-09-29, recorrente em 2026-10-02; segunda causa em 2026-10-18/19):** (1) o workflow agendado `data-update.yml` falhou com HTTP 403 de `servicebus2.caixa.gov.br` em 2026-09-29/30 e de novo em 2026-10-02, deixando o app, na primeira ocorrência, oferecer o concurso errado como próximo a jogar; a mesma chamada funcionava fora do GitHub Actions (bloqueio intermitente por IP do lado da CAIXA; dataset corrigido manualmente, commit `8312dfb`; alertas #23 e #28 abriram e fecharam sozinhos; execuções com sucesso de 2026-10-03 em diante). (2) Em 2026-10-18/19 o app ficou em Lotofácil 3806 / Mega-Sena 3070 com a fonte já em 3807 / 3071, **sem falha e sem alerta**: as três execuções agendadas de domingo viram 3806/3070 no endpoint "último concurso" e o atualizador trata "ainda não publicado" como "base atualizada". Causa raiz: lacuna de agenda (nenhuma execução às segundas em UTC, execuções agendadas atrasadas 2 a 4 h pelo GitHub, e nenhum domingo observado capturado durante o dia). Dataset corrigido por execução manual (commit `bf941b8`). Correção no PR #36: cobertura de segunda-feira, aviso de sorteio atrasado e diagnóstico por run. O horário real de publicação dos resultados de domingo **não está confirmado**; os novos logs vão permitir medi-lo. Contingência: Cloudflare Worker em `workers/lottery-data-updater/` (PR #29), **mergeado e inerte, não implantado** — ver `DATA-002` em `ROADMAP.md`.
 
@@ -68,7 +70,7 @@ Nenhuma no momento (MEGA-ROLL-001, BET-002, CART-001, BRAND-001, a reorganizaç�
 
 ## Dívida técnica conhecida, não bloqueante
 
-TECH-001 … TECH-006 (ver `ROADMAP.md`). BRAND-001 (centralização óptica do trevo/logo) foi resolvida — ver tabela acima. **DATA-002** (bloqueio intermitente da CAIXA a IPs do GitHub Actions) é conhecida e **não bloqueante hoje** (execuções com sucesso desde 2026-10-03), mas pode voltar e segue sem solução definitiva — ver `ROADMAP.md`.
+TECH-001 … TECH-006 (ver `ROADMAP.md`). BRAND-001 (centralização óptica do trevo/logo) foi resolvida — ver tabela acima. **DATA-002** (bloqueio da CAIXA a IPs do GitHub Actions) **voltou em 2026-11-28 e está em aberto**: afeta a atualização dos dados e a coleta do ledger prospectivo e segue sem solução definitiva — ver `ROADMAP.md` e a decisão em aberto em `DECISIONS.md`.
 
 ## Observações
 
