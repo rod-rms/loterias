@@ -5,10 +5,10 @@
 
 | Campo | Valor |
 |---|---|
-| Última revisão | 2026-12-02 (incidente `DATA-002`, datasets e dívida técnica; demais seções não reauditadas) |
+| Última revisão | 2026-12-07 (incidente `DATA-002`, executor local, datasets e dívida técnica; demais seções não reauditadas) |
 | Repositório | https://github.com/rod-rms/loterias |
 | Produção | https://loterias-bkr.pages.dev/ |
-| `main` no momento da revisão | `6dac4c1138b86cbc54871b8b244d53b3d3caa373` (o `main` real avança por commits automáticos de dataset e ledger) |
+| `main` no momento da revisão | `1444742a1d52c43c3979603d7e63cc6ec246555d` (o `main` real avança por commits automáticos de dataset e ledger) |
 | Versão em `package.json` | `1.3.0` |
 | Última release estável com tag | `v1.3.0` (2026-10-19), tag anotada no commit de merge do PR de release |
 
@@ -35,16 +35,20 @@
 - Identidade visual LotoAtlas (dark-first, tokens `brand.*`).
 - Dados pessoais somente locais; nenhuma conta, nenhum backend.
 
-## Datasets (lidos de `public/data/status.json` em 2026-12-02, após recuperação manual)
+## Datasets (lidos de `public/data/status.json` em 2026-12-07, após recuperação manual)
 
 | Modalidade | Último concurso | Data do sorteio | Status |
 |---|---|---|---|
-| Lotofácil | 3843 | 2026-12-01 | ok, 0 lacunas |
-| Mega-Sena | 3093 | 2026-12-01 | ok, 0 lacunas |
+| Lotofácil | 3847 | 2026-12-06 | ok, 0 lacunas |
+| Mega-Sena | 3095 | 2026-12-06 | ok, 0 lacunas |
 
 Em condições normais estes números avançam sozinhos (commits `data: update lottery datasets` em `main`); **enquanto o incidente `DATA-002` estiver aberto, não avançam sem recuperação manual.** **Sempre releia `public/data/status.json`.**
 
 **Incidente DATA-002 em aberto (recorrência de 2026-11-28 a 2026-12-02):** a CAIXA responde HTTP 403 ao GitHub Actions; sem commit de dataset entre `d72825c` (11-28) e a recuperação manual `13568ce` (12-02). A execução agendada seguinte (12-02 23:22Z) voltou a falhar. Lotofácil 3842 e 3843 e Mega-Sena 3093 ficaram sem entradas no ledger prospectivo e **não podem ser preenchidos retroativamente** (`DEC-026`). A issue #58 não alertou o product owner. Detalhes em `ROADMAP.md` (`DATA-002`).
+
+**Recuperações manuais e atraso (2026-12-03 a 2026-12-07):** a recuperação de 12-03 (dados `2256797`, ledger `19e27e8`: Lotofácil 3845) foi feita. **A de 12-04 não foi executada** (nenhum commit de dataset entre 12-03 e 12-07): a base ficou em Lotofácil 3844 / Mega-Sena 3093 até 12-07 e o ledger perdeu Lotofácil 3846 e 3847 e Mega-Sena 3095. Em 12-07 (14:45 BRT) nova recuperação manual (dados `6c60962`, Lotofácil 3847 / Mega-Sena 3095) e ledger `32f60c2` (Lotofácil 3848 e Mega-Sena 3096, geradas às 14:46:54 BRT sobre as bases 3847/3095). Causa do atraso: o atualizador agendado do GitHub Actions segue falhando (a última execução observada, 2026-12-07 13:59Z, falhou) e, até a instalação do executor local, não havia outra fonte automática. Entradas do ledger não são preenchidas retroativamente (`DEC-026`).
+
+**Executor local (`DEC-028`, aceita em 2026-12-07; PR #61, merge `1444742`):** instalado em 2026-12-07 a partir de `D:\Apps\Loterias-updater`, tarefa agendada "LotoAtlas Local Data Runner" às 07:00, 12:00, 16:00, 22:15 e 23:15 (BRT), executa assim que possível se perder um horário (`StartWhenAvailable`) e **somente com o product owner conectado ao Windows**. **Estado: instalado; ensaio (`--dry-run`) OK; primeira execução real pelo Agendador (2026-12-07 15:50 BRT) terminou sem erro e sem mudança (nada a commitar); o PRIMEIRO COMMIT REAL DO EXECUTOR AINDA NÃO FOI OBSERVADO E VERIFICADO** (arquivos tocados, push, disparo do ledger). Não é `DONE` (`DEC-007`). **Lacunas conhecidas:** o executor falha em silêncio (só "Resultado da Última Execução" no Agendador de Tarefas e os logs em `%LOCALAPPDATA%\LotoAtlasRunner\logs`); o atualizador agendado do GitHub segue falhando e a issue #58 continua aberta, sem responsável; o Worker da Cloudflare **não está implantado** e sua implantação **não está autorizada**.
 
 **Incidente DATA-002 (2026-09-29, recorrente em 2026-10-02; segunda causa em 2026-10-18/19):** (1) o workflow agendado `data-update.yml` falhou com HTTP 403 de `servicebus2.caixa.gov.br` em 2026-09-29/30 e de novo em 2026-10-02, deixando o app, na primeira ocorrência, oferecer o concurso errado como próximo a jogar; a mesma chamada funcionava fora do GitHub Actions (bloqueio intermitente por IP do lado da CAIXA; dataset corrigido manualmente, commit `8312dfb`; alertas #23 e #28 abriram e fecharam sozinhos; execuções com sucesso de 2026-10-03 em diante). (2) Em 2026-10-18/19 o app ficou em Lotofácil 3806 / Mega-Sena 3070 com a fonte já em 3807 / 3071, **sem falha e sem alerta**: as três execuções agendadas de domingo viram 3806/3070 no endpoint "último concurso" e o atualizador trata "ainda não publicado" como "base atualizada". Causa raiz: lacuna de agenda (nenhuma execução às segundas em UTC, execuções agendadas atrasadas 2 a 4 h pelo GitHub, e nenhum domingo observado capturado durante o dia). Dataset corrigido por execução manual (commit `bf941b8`). Correção no PR #36: cobertura de segunda-feira, aviso de sorteio atrasado e diagnóstico por run. O horário real de publicação dos resultados de domingo **não está confirmado**; os novos logs vão permitir medi-lo. Contingência: Cloudflare Worker em `workers/lottery-data-updater/` (PR #29), **mergeado e inerte, não implantado** — ver `DATA-002` em `ROADMAP.md`.
 
@@ -70,7 +74,7 @@ Nenhuma no momento (MEGA-ROLL-001, BET-002, CART-001, BRAND-001, a reorganizaç�
 
 ## Dívida técnica conhecida, não bloqueante
 
-TECH-001 … TECH-006 (ver `ROADMAP.md`). BRAND-001 (centralização óptica do trevo/logo) foi resolvida — ver tabela acima. **DATA-002** (bloqueio da CAIXA a IPs do GitHub Actions) **voltou em 2026-11-28 e está em aberto**: afeta a atualização dos dados e a coleta do ledger prospectivo e segue sem solução definitiva — ver `ROADMAP.md` e a decisão em aberto em `DECISIONS.md`.
+TECH-001 … TECH-006 (ver `ROADMAP.md`). BRAND-001 (centralização óptica do trevo/logo) foi resolvida — ver tabela acima. **DATA-002** (bloqueio da CAIXA a IPs do GitHub Actions) **voltou em 2026-11-28 e está em aberto**: afeta a atualização dos dados e a coleta do ledger prospectivo; o executor local (`DEC-028`) é o caminho em operação, ainda sem o primeiro commit real verificado, e o problema no GitHub Actions segue sem solução — ver `ROADMAP.md` e a decisão em aberto em `DECISIONS.md`.
 
 ## Observações
 
