@@ -337,6 +337,341 @@
       "cutoffAt": "2026-12-03T23:00:00.000Z",
       "valid": true,
       "codeCommit": "13568ced54f554b80d993f52057816dbc12a4e42"
+    },
+    {
+      "ledgerSchemaVersion": 1,
+      "modality": "megasena",
+      "targetContest": 3096,
+      "strategyId": "megasena.rolling_20_v2",
+      "strategyVersion": "2.1.0",
+      "algorithmVersion": "2.1.0+rolling20-grouping-allocation-filters-search-v1",
+      "seed": "ledger:megasena:3096:megasena.rolling_20_v2:2.1.0",
+      "qualityPreset": "balanced",
+      "tickets": [
+        [
+          12,
+          21,
+          30,
+          41,
+          55,
+          57
+        ],
+        [
+          6,
+          19,
+          23,
+          24,
+          45,
+          49
+        ],
+        [
+          13,
+          26,
+          30,
+          39,
+          47,
+          54
+        ],
+        [
+          20,
+          22,
+          29,
+          31,
+          52,
+          60
+        ],
+        [
+          3,
+          19,
+          37,
+          39,
+          42,
+          50
+        ],
+        [
+          6,
+          12,
+          13,
+          25,
+          36,
+          50
+        ]
+      ],
+      "generatedAt": "2026-12-07T17:46:54.769Z",
+      "datasetLatestContest": 3095,
+      "datasetSha256": "5c8d32fc647c890955f5f6fa0efc782ff23d91ec80b99914cf005d4352658055",
+      "estimatedDrawAt": "2026-12-09T00:00:00.000Z",
+      "cutoffAt": "2026-12-08T23:00:00.000Z",
+      "valid": true,
+      "codeCommit": "6c60962a5e74e069e99e47a1d6a2b16071504c2a"
+    },
+    {
+      "ledgerSchemaVersion": 1,
+      "modality": "megasena",
+      "targetContest": 3096,
+      "strategyId": "megasena.max_f4",
+      "strategyVersion": "1.0.0",
+      "algorithmVersion": "coverage-greedy-local-v1-exact",
+      "seed": "ledger:megasena:3096:megasena.max_f4:1.0.0",
+      "qualityPreset": "balanced",
+      "tickets": [
+        [
+          31,
+          37,
+          50,
+          55,
+          58,
+          60
+        ],
+        [
+          15,
+          29,
+          42,
+          50,
+          53,
+          56
+        ],
+        [
+          23,
+          29,
+          39,
+          44,
+          47,
+          58
+        ],
+        [
+          6,
+          9,
+          10,
+          24,
+          43,
+          51
+        ],
+        [
+          2,
+          8,
+          40,
+          41,
+          44,
+          54
+        ],
+        [
+          10,
+          22,
+          28,
+          35,
+          41,
+          46
+        ]
+      ],
+      "generatedAt": "2026-12-07T17:46:54.769Z",
+      "datasetLatestContest": 3095,
+      "datasetSha256": "5c8d32fc647c890955f5f6fa0efc782ff23d91ec80b99914cf005d4352658055",
+      "estimatedDrawAt": "2026-12-09T00:00:00.000Z",
+      "cutoffAt": "2026-12-08T23:00:00.000Z",
+      "valid": true,
+      "codeCommit": "6c60962a5e74e069e99e47a1d6a2b16071504c2a"
+    },
+    {
+      "ledgerSchemaVersion": 1,
+      "modality": "megasena",
+      "targetContest": 3096,
+      "strategyId": "megasena.max_f5",
+      "strategyVersion": "1.0.0",
+      "algorithmVersion": "coverage-greedy-local-v1-exact",
+      "seed": "ledger:megasena:3096:megasena.max_f5:1.0.0",
+      "qualityPreset": "balanced",
+      "tickets": [
+        [
+          2,
+          6,
+          11,
+          31,
+          34,
+          35
+        ],
+        [
+          5,
+          12,
+          13,
+          43,
+          53,
+          58
+        ],
+        [
+          1,
+          10,
+          13,
+          52,
+          57,
+          60
+        ],
+        [
+          3,
+          6,
+          8,
+          12,
+          27,
+          38
+        ],
+        [
+          2,
+          35,
+          47,
+          48,
+          49,
+          52
+        ],
+        [
+          17,
+          19,
+          22,
+          25,
+          30,
+          33
+        ]
+      ],
+      "generatedAt": "2026-12-07T17:46:54.769Z",
+      "datasetLatestContest": 3095,
+      "datasetSha256": "5c8d32fc647c890955f5f6fa0efc782ff23d91ec80b99914cf005d4352658055",
+      "estimatedDrawAt": "2026-12-09T00:00:00.000Z",
+      "cutoffAt": "2026-12-08T23:00:00.000Z",
+      "valid": true,
+      "codeCommit": "6c60962a5e74e069e99e47a1d6a2b16071504c2a"
+    },
+    {
+      "ledgerSchemaVersion": 1,
+      "modality": "megasena",
+      "targetContest": 3096,
+      "strategyId": "megasena.max_diversification",
+      "strategyVersion": "1.0.0",
+      "algorithmVersion": "coverage-greedy-local-v1+diversification-lexicographic-v1",
+      "seed": "ledger:megasena:3096:megasena.max_diversification:1.0.0",
+      "qualityPreset": "balanced",
+      "tickets": [
+        [
+          8,
+          10,
+          18,
+          38,
+          48,
+          59
+        ],
+        [
+          7,
+          12,
+          13,
+          19,
+          25,
+          42
+        ],
+        [
+          26,
+          27,
+          29,
+          47,
+          49,
+          57
+        ],
+        [
+          9,
+          22,
+          32,
+          40,
+          46,
+          55
+        ],
+        [
+          17,
+          31,
+          45,
+          52,
+          53,
+          58
+        ],
+        [
+          4,
+          21,
+          28,
+          33,
+          41,
+          44
+        ]
+      ],
+      "generatedAt": "2026-12-07T17:46:54.769Z",
+      "datasetLatestContest": 3095,
+      "datasetSha256": "5c8d32fc647c890955f5f6fa0efc782ff23d91ec80b99914cf005d4352658055",
+      "estimatedDrawAt": "2026-12-09T00:00:00.000Z",
+      "cutoffAt": "2026-12-08T23:00:00.000Z",
+      "valid": true,
+      "codeCommit": "6c60962a5e74e069e99e47a1d6a2b16071504c2a"
+    },
+    {
+      "ledgerSchemaVersion": 1,
+      "modality": "megasena",
+      "targetContest": 3096,
+      "strategyId": "megasena.uniform_random",
+      "strategyVersion": "1.0.0",
+      "algorithmVersion": "uniform-random-v1",
+      "seed": "ledger:megasena:3096:megasena.uniform_random:1.0.0",
+      "qualityPreset": "balanced",
+      "tickets": [
+        [
+          4,
+          15,
+          17,
+          30,
+          34,
+          48
+        ],
+        [
+          13,
+          30,
+          34,
+          44,
+          45,
+          57
+        ],
+        [
+          18,
+          22,
+          42,
+          46,
+          48,
+          57
+        ],
+        [
+          1,
+          15,
+          45,
+          52,
+          54,
+          55
+        ],
+        [
+          1,
+          23,
+          34,
+          37,
+          44,
+          46
+        ],
+        [
+          5,
+          30,
+          32,
+          44,
+          53,
+          56
+        ]
+      ],
+      "generatedAt": "2026-12-07T17:46:54.769Z",
+      "datasetLatestContest": 3095,
+      "datasetSha256": "5c8d32fc647c890955f5f6fa0efc782ff23d91ec80b99914cf005d4352658055",
+      "estimatedDrawAt": "2026-12-09T00:00:00.000Z",
+      "cutoffAt": "2026-12-08T23:00:00.000Z",
+      "valid": true,
+      "codeCommit": "6c60962a5e74e069e99e47a1d6a2b16071504c2a"
     }
   ]
 }
