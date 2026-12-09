@@ -7,7 +7,6 @@
       "targetContest": 3094,
       "strategyId": "megasena.rolling_20_v2",
       "strategyVersion": "2.1.0",
-      "scoredAt": "2026-12-07T17:46:54.769Z",
       "valid": true,
       "hitsPerTicket": [
         2,
@@ -18,13 +17,13 @@
         0
       ],
       "bestHits": 2,
+      "scoredAt": "2026-12-07T17:46:54.769Z",
       "resultNumbersSha256": "2c2b3c6360c0b99bf00c631b100c89dd79de143f2a206ac1853eb4c7fed4d299"
     },
     {
       "targetContest": 3094,
       "strategyId": "megasena.max_f4",
       "strategyVersion": "1.0.0",
-      "scoredAt": "2026-12-07T17:46:54.769Z",
       "valid": true,
       "hitsPerTicket": [
         0,
@@ -35,13 +34,13 @@
         1
       ],
       "bestHits": 2,
+      "scoredAt": "2026-12-07T17:46:54.769Z",
       "resultNumbersSha256": "2c2b3c6360c0b99bf00c631b100c89dd79de143f2a206ac1853eb4c7fed4d299"
     },
     {
       "targetContest": 3094,
       "strategyId": "megasena.max_f5",
       "strategyVersion": "1.0.0",
-      "scoredAt": "2026-12-07T17:46:54.769Z",
       "valid": true,
       "hitsPerTicket": [
         0,
@@ -52,13 +51,13 @@
         1
       ],
       "bestHits": 3,
+      "scoredAt": "2026-12-07T17:46:54.769Z",
       "resultNumbersSha256": "2c2b3c6360c0b99bf00c631b100c89dd79de143f2a206ac1853eb4c7fed4d299"
     },
     {
       "targetContest": 3094,
       "strategyId": "megasena.max_diversification",
       "strategyVersion": "1.0.0",
-      "scoredAt": "2026-12-07T17:46:54.769Z",
       "valid": true,
       "hitsPerTicket": [
         0,
@@ -69,13 +68,13 @@
         1
       ],
       "bestHits": 1,
+      "scoredAt": "2026-12-07T17:46:54.769Z",
       "resultNumbersSha256": "2c2b3c6360c0b99bf00c631b100c89dd79de143f2a206ac1853eb4c7fed4d299"
     },
     {
       "targetContest": 3094,
       "strategyId": "megasena.uniform_random",
       "strategyVersion": "1.0.0",
-      "scoredAt": "2026-12-07T17:46:54.769Z",
       "valid": true,
       "hitsPerTicket": [
         1,
@@ -86,7 +85,93 @@
         0
       ],
       "bestHits": 2,
+      "scoredAt": "2026-12-07T17:46:54.769Z",
       "resultNumbersSha256": "2c2b3c6360c0b99bf00c631b100c89dd79de143f2a206ac1853eb4c7fed4d299"
+    },
+    {
+      "targetContest": 3096,
+      "strategyId": "megasena.rolling_20_v2",
+      "strategyVersion": "2.1.0",
+      "scoredAt": "2026-12-09T10:01:21.654Z",
+      "valid": true,
+      "hitsPerTicket": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "bestHits": 1,
+      "resultNumbersSha256": "1edab5629d6a82f4622923d31b25a366982f3092857bd397fb838c2c8969b6ce"
+    },
+    {
+      "targetContest": 3096,
+      "strategyId": "megasena.max_f4",
+      "strategyVersion": "1.0.0",
+      "scoredAt": "2026-12-09T10:01:21.654Z",
+      "valid": true,
+      "hitsPerTicket": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "bestHits": 1,
+      "resultNumbersSha256": "1edab5629d6a82f4622923d31b25a366982f3092857bd397fb838c2c8969b6ce"
+    },
+    {
+      "targetContest": 3096,
+      "strategyId": "megasena.max_f5",
+      "strategyVersion": "1.0.0",
+      "scoredAt": "2026-12-09T10:01:21.654Z",
+      "valid": true,
+      "hitsPerTicket": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "bestHits": 1,
+      "resultNumbersSha256": "1edab5629d6a82f4622923d31b25a366982f3092857bd397fb838c2c8969b6ce"
+    },
+    {
+      "targetContest": 3096,
+      "strategyId": "megasena.max_diversification",
+      "strategyVersion": "1.0.0",
+      "scoredAt": "2026-12-09T10:01:21.654Z",
+      "valid": true,
+      "hitsPerTicket": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "bestHits": 2,
+      "resultNumbersSha256": "1edab5629d6a82f4622923d31b25a366982f3092857bd397fb838c2c8969b6ce"
+    },
+    {
+      "targetContest": 3096,
+      "strategyId": "megasena.uniform_random",
+      "strategyVersion": "1.0.0",
+      "scoredAt": "2026-12-09T10:01:21.654Z",
+      "valid": true,
+      "hitsPerTicket": [
+        1,
+        2,
+        0,
+        0,
+        1,
+        3
+      ],
+      "bestHits": 3,
+      "resultNumbersSha256": "1edab5629d6a82f4622923d31b25a366982f3092857bd397fb838c2c8969b6ce"
     }
   ]
 }
