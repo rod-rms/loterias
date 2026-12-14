@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "lotofacil": {
     "source": "https://servicebus2.caixa.gov.br/portaldeloterias/api/lotofacil",
-    "latestContest": 3851,
-    "latestDrawDate": "2026-12-10",
-    "lastUpdatedAt": "2026-12-11T10:00:20.620Z",
-    "lastCheckedAt": "2026-12-11T10:00:20.620Z",
+    "latestContest": 3853,
+    "latestDrawDate": "2026-12-13",
+    "lastUpdatedAt": "2026-12-14T15:00:27.717Z",
+    "lastCheckedAt": "2026-12-14T15:00:27.717Z",
     "status": "ok",
     "gapCount": 0
   },
   "megasena": {
     "source": "https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena",
-    "latestContest": 3097,
-    "latestDrawDate": "2026-12-10",
-    "lastUpdatedAt": "2026-12-11T10:00:20.620Z",
-    "lastCheckedAt": "2026-12-11T10:00:20.620Z",
+    "latestContest": 3098,
+    "latestDrawDate": "2026-12-13",
+    "lastUpdatedAt": "2026-12-14T15:00:27.717Z",
+    "lastCheckedAt": "2026-12-14T15:00:27.717Z",
     "status": "ok",
     "gapCount": 0
   }
