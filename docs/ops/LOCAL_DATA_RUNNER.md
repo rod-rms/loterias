@@ -46,7 +46,9 @@ powershell -ExecutionPolicy Bypass -File scripts\ops\install-local-runner.ps1 -W
 powershell -ExecutionPolicy Bypass -File scripts\ops\install-local-runner.ps1
 ```
 
-O instalador recusa um clone com outros branches, arquivos soltos ou commits locais, e **não executa** a tarefa. O clone é de uso exclusivo do executor: não desenvolva nele.
+O instalador recusa um clone com outros branches, arquivos soltos ou commits locais, e **não executa** a tarefa.
+
+> **`D:\Apps\Loterias-updater` é exclusivo do executor: nunca faça checkout de outro branch ali, nem desenvolva ou edite documentação nele.** Ele deve ficar sempre em `main`. Trabalho de documentação e desenvolvimento vai em `D:\Apps\Loterias`. Se o clone estiver fora de `main`, o executor recusa rodar (`refusing to touch ... not "main"`) e **não avisa ninguém** — em 2026-12-07/08 isso parou as atualizações por ~24 h. Para corrigir: `git switch main` no clone e confirmar com `git status`.
 
 Ensaio sem publicar (não faz commit, push nem disparo):
 
