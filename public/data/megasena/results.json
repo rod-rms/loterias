@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "modality": "megasena",
   "source": "https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena",
-  "importedAt": "2026-12-14T15:00:27.710Z",
-  "latestContest": 3098,
+  "importedAt": "2026-12-16T10:00:22.132Z",
+  "latestContest": 3099,
   "draws": [
     {
       "contest": 1,
@@ -37179,6 +37179,18 @@
         33,
         34,
         35
+      ]
+    },
+    {
+      "contest": 3099,
+      "drawDate": "2026-12-15",
+      "numbers": [
+        28,
+        30,
+        33,
+        43,
+        51,
+        57
       ]
     }
   ]
