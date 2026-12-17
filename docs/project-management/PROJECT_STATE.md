@@ -56,7 +56,7 @@ Em condições normais estes números avançam sozinhos (commits `data: update l
 
 ## PRs abertos
 
-Nenhum, no momento em que esta revisão foi escrita (verificado via `gh pr list`) — releia para confirmar, pois pode já ter avançado.
+PR #63 (`feat/star-period-data003`): estrela do melhor jogo (`UI-COS-001`), seletor de período da Análise (`ANL-004`, `DEC-029`) e arquivamento de 3 documentos antigos. Visível ao usuário: aguarda a validação de preview do product owner (`DEC-022`); não é `DONE`. Verificado via `gh pr list` em 2026-12-17 — releia para confirmar.
 
 ## Item de desenvolvimento em andamento
 
