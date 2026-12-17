@@ -20,7 +20,7 @@ import {
   summarizeBetSelectionResult,
 } from "../../shared/lib/betSelection";
 import { formatDrawNumbers } from "../../shared/utils/numberFormat";
-import { SavedPortfolioCard, EmptyState, PortfolioTicketList, ErrorState, InfoHelp, BetTicketPicker } from "../../shared/components";
+import { SavedPortfolioCard, EmptyState, PortfolioTicketList, ErrorState, InfoHelp, BetTicketPicker, BestHitStar } from "../../shared/components";
 import { findModalityById, modalityCssVars, useModalities } from "../../shared/lib/modalityRegistry";
 import { strategyRegistry } from "../../shared/lib/strategyRegistry";
 import { groupPortfoliosByDay } from "../../shared/lib/portfolioGrouping";
@@ -411,7 +411,10 @@ export function CarteirasPage({ modality }: { modality?: Modality }) {
                             {comparison && <p className="text-sm text-ink-100">{comparison}</p>}
                           </div>
                         )}
-                        <p className="text-xs text-ink-200">Conferido em {new Date(checkedResult.checkedAt).toLocaleString("pt-BR")}</p>
+                        <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-ink-200">
+                          <span>Conferido em {new Date(checkedResult.checkedAt).toLocaleString("pt-BR")}</span>
+                          <BestHitStar modality={selected.modality} bestHits={summary.bestHits} />
+                        </p>
                       </div>
                       <PortfolioTicketList
                         tickets={selected.tickets}
