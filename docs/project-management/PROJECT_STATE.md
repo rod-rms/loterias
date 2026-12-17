@@ -5,7 +5,7 @@
 
 | Campo | Valor |
 |---|---|
-| Última revisão | 2026-12-08 (incidente `DATA-002`, executor local, datasets e dívida técnica; demais seções não reauditadas) |
+| Última revisão | 2026-12-17 (`ANL-004`, `UI-COS-001` em PR aberto; antes: incidente `DATA-002`, executor local, datasets e dívida técnica; demais seções não reauditadas) |
 | Repositório | https://github.com/rod-rms/loterias |
 | Produção | https://loterias-bkr.pages.dev/ |
 | `main` no momento da revisão | `3b345544506b3db45ddada61d716e6c81d019998` (o `main` real avança por commits automáticos de dataset e ledger) |
