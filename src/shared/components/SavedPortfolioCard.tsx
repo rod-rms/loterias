@@ -6,6 +6,8 @@ import { formatDatePtBR } from "../utils/numberFormat";
 import { formatBRL } from "../utils/currency";
 import { strategyRegistry } from "../lib/strategyRegistry";
 import { getCurrentBetTicketNumbers } from "../lib/betSelection";
+import { summarizeCheckedResult } from "../lib/resultLabels";
+import { BestHitStar } from "./BestHitStar";
 import { findModalityById, modalityCssVars, useModalities } from "../lib/modalityRegistry";
 
 interface SavedPortfolioCardProps {
@@ -43,13 +45,17 @@ export function SavedPortfolioCard({ portfolio, dataset, onOpen, onEditBet, onRe
   const total = portfolio.tickets.length;
   const betCount = getCurrentBetTicketNumbers(portfolio).length;
   const hasBet = betCount > 0;
+  const bestHits = portfolio.checkedResult ? summarizeCheckedResult(portfolio.modality, portfolio.checkedResult).bestHits : null;
   const betStatus = hasBet ? `${betCount}/${total} apostados` : "Aposta não registrada";
   return (
     <div data-testid="saved-card" data-modality={portfolio.modality} style={modalityCssVars(entry) as CSSProperties} className="border-l-2 border-l-mod-accent bg-ink-700 py-3 pl-4 pr-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="font-medium text-ink-100">
-            {name} · {strategyTitle}
+          <p className="flex flex-wrap items-center gap-x-1.5 font-medium text-ink-100">
+            <span>
+              {name} · {strategyTitle}
+            </span>
+            {bestHits !== null && <BestHitStar modality={portfolio.modality} bestHits={bestHits} />}
           </p>
           <p className="text-xs text-ink-200">
             Concurso <span className="font-mono tabular-nums">{portfolio.contest ?? "—"}</span>
