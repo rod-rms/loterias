@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 
-// UI-COS-001 at 360 px: the star beside "Conferido" for every level, by tap and by keyboard.
+// UI-COS-001 at 360 px: the star beside the wallet title for every level, by tap and by keyboard.
 test.use({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
 
 type Mod = "lotofacil" | "megasena";
@@ -83,6 +83,8 @@ for (const [modality, hits, metal] of CASES) {
     const star = dialog.getByRole("button", { name: `Melhor jogo: ${hits} acertos` });
     await expect(star).toBeVisible();
     await expect(dialog.getByTestId("best-hit-star")).toHaveAttribute("data-metal", metal);
+    // Also on the (collapsed) card in the list, so the wallet's result is visible without opening it.
+    await expect(page.getByTestId("saved-card").getByTestId("best-hit-star")).toHaveAttribute("data-metal", metal);
     await star.tap();
     await expect(dialog.getByRole("tooltip")).toContainText(`Melhor jogo da carteira: ${hits} acertos`);
     const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);

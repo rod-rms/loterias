@@ -355,7 +355,10 @@ export function CarteirasPage({ modality }: { modality?: Modality }) {
                     <div key={`${p.id}-detail`} style={varsFor(p.modality)} className="md:col-span-2">
               <div role="dialog" aria-modal="true" aria-label="Detalhes dos jogos salvos" className="rounded border border-ink-400 bg-ink-700 p-4 shadow-overlay">
                 <div className="mb-3 flex items-center justify-between">
-                  <h2 className="font-semibold">Detalhes: {strategyRegistry.get(selected.strategyId)?.ux.title ?? selected.strategyId}</h2>
+                  <h2 className="flex flex-wrap items-center gap-x-1.5 font-semibold">
+                    <span>Detalhes: {strategyRegistry.get(selected.strategyId)?.ux.title ?? selected.strategyId}</span>
+                    {selected.checkedResult && <BestHitStar modality={selected.modality} bestHits={summarizeCheckedResult(selected.modality, selected.checkedResult).bestHits} />}
+                  </h2>
                   <button type="button" onClick={() => setSelected(null)} className="rounded border border-ink-500 px-2 py-1 text-sm">
                     Fechar
                   </button>
@@ -411,10 +414,7 @@ export function CarteirasPage({ modality }: { modality?: Modality }) {
                             {comparison && <p className="text-sm text-ink-100">{comparison}</p>}
                           </div>
                         )}
-                        <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-ink-200">
-                          <span>Conferido em {new Date(checkedResult.checkedAt).toLocaleString("pt-BR")}</span>
-                          <BestHitStar modality={selected.modality} bestHits={summary.bestHits} />
-                        </p>
+                        <p className="text-xs text-ink-200">Conferido em {new Date(checkedResult.checkedAt).toLocaleString("pt-BR")}</p>
                       </div>
                       <PortfolioTicketList
                         tickets={selected.tickets}

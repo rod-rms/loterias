@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { db } from "../../src/shared/lib/db";
 import { savePortfolio } from "../../src/shared/lib/portfolioStore";
@@ -53,7 +53,7 @@ async function openAndCheck() {
   await screen.findByText(/Conferido em/);
 }
 
-describe("CarteirasPage — best-hit star beside 'Conferido' (UI-COS-001)", () => {
+describe("CarteirasPage — best-hit star beside the wallet title (UI-COS-001)", () => {
   beforeEach(async () => {
     await db.portfolios.clear();
   });
@@ -61,8 +61,12 @@ describe("CarteirasPage — best-hit star beside 'Conferido' (UI-COS-001)", () =
   it("shows the star for the wallet's best game when it is at prize level", async () => {
     await savePortfolio(makePortfolio("p-quina", [[1, 2, 3, 4, 5, 60], [1, 2, 58, 57, 56, 55]]));
     await openAndCheck();
-    expect(screen.getByRole("button", { name: "Melhor jogo: 5 acertos" })).toBeInTheDocument();
-    expect(screen.getByTestId("best-hit-star")).toHaveAttribute("data-metal", "silver");
+    // Beside the wallet's title in the card (visible while collapsed) and beside "Detalhes: ..." in the open details.
+    const stars = screen.getAllByRole("button", { name: "Melhor jogo: 5 acertos" });
+    expect(stars).toHaveLength(2);
+    const dialog = screen.getByRole("dialog", { name: "Detalhes dos jogos salvos" });
+    expect(within(dialog).getByRole("heading", { level: 2 })).toContainElement(within(dialog).getByTestId("best-hit-star"));
+    expect(screen.getAllByTestId("best-hit-star").every((el) => el.getAttribute("data-metal") === "silver")).toBe(true);
   });
 
   it("shows no star when the best game is below prize level", async () => {
