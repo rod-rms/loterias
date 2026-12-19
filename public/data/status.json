@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "lotofacil": {
     "source": "https://servicebus2.caixa.gov.br/portaldeloterias/api/lotofacil",
-    "latestContest": 3857,
-    "latestDrawDate": "2026-12-17",
-    "lastUpdatedAt": "2026-12-18T15:00:18.160Z",
-    "lastCheckedAt": "2026-12-18T15:00:18.160Z",
+    "latestContest": 3858,
+    "latestDrawDate": "2026-12-18",
+    "lastUpdatedAt": "2026-12-19T10:00:17.981Z",
+    "lastCheckedAt": "2026-12-19T10:00:17.981Z",
     "status": "ok",
     "gapCount": 0
   },
@@ -14,7 +14,7 @@
     "latestContest": 3099,
     "latestDrawDate": "2026-12-15",
     "lastUpdatedAt": "2026-12-16T10:00:22.143Z",
-    "lastCheckedAt": "2026-12-18T15:00:18.160Z",
+    "lastCheckedAt": "2026-12-19T10:00:17.981Z",
     "status": "ok",
     "gapCount": 0
   }
