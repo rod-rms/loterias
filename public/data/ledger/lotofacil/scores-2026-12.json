@@ -857,7 +857,6 @@
       "targetContest": 3857,
       "strategyId": "lotofacil.rms_v2",
       "strategyVersion": "2.1.0",
-      "scoredAt": "2026-12-18T15:01:43.134Z",
       "valid": true,
       "hitsPerTicket": [
         8,
@@ -868,13 +867,13 @@
         10
       ],
       "bestHits": 11,
+      "scoredAt": "2026-12-18T15:01:43.134Z",
       "resultNumbersSha256": "ff5a20654313208a4d8e71a50f0dcb803f3cf2c514a20c27e3b8373d3d0bac0d"
     },
     {
       "targetContest": 3857,
       "strategyId": "lotofacil.max_diversification",
       "strategyVersion": "1.0.0",
-      "scoredAt": "2026-12-18T15:01:43.134Z",
       "valid": true,
       "hitsPerTicket": [
         9,
@@ -885,13 +884,13 @@
         8
       ],
       "bestHits": 10,
+      "scoredAt": "2026-12-18T15:01:43.134Z",
       "resultNumbersSha256": "ff5a20654313208a4d8e71a50f0dcb803f3cf2c514a20c27e3b8373d3d0bac0d"
     },
     {
       "targetContest": 3857,
       "strategyId": "lotofacil.max_coverage_11",
       "strategyVersion": "1.0.0",
-      "scoredAt": "2026-12-18T15:01:43.134Z",
       "valid": true,
       "hitsPerTicket": [
         10,
@@ -902,13 +901,13 @@
         9
       ],
       "bestHits": 10,
+      "scoredAt": "2026-12-18T15:01:43.134Z",
       "resultNumbersSha256": "ff5a20654313208a4d8e71a50f0dcb803f3cf2c514a20c27e3b8373d3d0bac0d"
     },
     {
       "targetContest": 3857,
       "strategyId": "lotofacil.max_coverage_12",
       "strategyVersion": "1.0.0",
-      "scoredAt": "2026-12-18T15:01:43.134Z",
       "valid": true,
       "hitsPerTicket": [
         7,
@@ -919,13 +918,13 @@
         9
       ],
       "bestHits": 12,
+      "scoredAt": "2026-12-18T15:01:43.134Z",
       "resultNumbersSha256": "ff5a20654313208a4d8e71a50f0dcb803f3cf2c514a20c27e3b8373d3d0bac0d"
     },
     {
       "targetContest": 3857,
       "strategyId": "lotofacil.uniform_random",
       "strategyVersion": "1.0.0",
-      "scoredAt": "2026-12-18T15:01:43.134Z",
       "valid": true,
       "hitsPerTicket": [
         9,
@@ -936,7 +935,93 @@
         7
       ],
       "bestHits": 11,
+      "scoredAt": "2026-12-18T15:01:43.134Z",
       "resultNumbersSha256": "ff5a20654313208a4d8e71a50f0dcb803f3cf2c514a20c27e3b8373d3d0bac0d"
+    },
+    {
+      "targetContest": 3858,
+      "strategyId": "lotofacil.rms_v2",
+      "strategyVersion": "2.1.0",
+      "scoredAt": "2026-12-19T10:01:14.067Z",
+      "valid": true,
+      "hitsPerTicket": [
+        9,
+        11,
+        9,
+        9,
+        8,
+        10
+      ],
+      "bestHits": 11,
+      "resultNumbersSha256": "a9c8ce47c0d00478d30f409b59fe1e69f9dc53e01aec24ee880c24ae6c6737ac"
+    },
+    {
+      "targetContest": 3858,
+      "strategyId": "lotofacil.max_diversification",
+      "strategyVersion": "1.0.0",
+      "scoredAt": "2026-12-19T10:01:14.067Z",
+      "valid": true,
+      "hitsPerTicket": [
+        9,
+        11,
+        8,
+        9,
+        9,
+        10
+      ],
+      "bestHits": 11,
+      "resultNumbersSha256": "a9c8ce47c0d00478d30f409b59fe1e69f9dc53e01aec24ee880c24ae6c6737ac"
+    },
+    {
+      "targetContest": 3858,
+      "strategyId": "lotofacil.max_coverage_11",
+      "strategyVersion": "1.0.0",
+      "scoredAt": "2026-12-19T10:01:14.067Z",
+      "valid": true,
+      "hitsPerTicket": [
+        10,
+        7,
+        9,
+        11,
+        8,
+        9
+      ],
+      "bestHits": 11,
+      "resultNumbersSha256": "a9c8ce47c0d00478d30f409b59fe1e69f9dc53e01aec24ee880c24ae6c6737ac"
+    },
+    {
+      "targetContest": 3858,
+      "strategyId": "lotofacil.max_coverage_12",
+      "strategyVersion": "1.0.0",
+      "scoredAt": "2026-12-19T10:01:14.067Z",
+      "valid": true,
+      "hitsPerTicket": [
+        8,
+        9,
+        9,
+        9,
+        11,
+        8
+      ],
+      "bestHits": 11,
+      "resultNumbersSha256": "a9c8ce47c0d00478d30f409b59fe1e69f9dc53e01aec24ee880c24ae6c6737ac"
+    },
+    {
+      "targetContest": 3858,
+      "strategyId": "lotofacil.uniform_random",
+      "strategyVersion": "1.0.0",
+      "scoredAt": "2026-12-19T10:01:14.067Z",
+      "valid": true,
+      "hitsPerTicket": [
+        8,
+        8,
+        8,
+        9,
+        8,
+        10
+      ],
+      "bestHits": 10,
+      "resultNumbersSha256": "a9c8ce47c0d00478d30f409b59fe1e69f9dc53e01aec24ee880c24ae6c6737ac"
     }
   ]
 }
