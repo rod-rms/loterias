@@ -4,6 +4,8 @@ Registro de mudanças voltadas ao usuário e à operação do produto. Não é u
 
 ## [Unreleased]
 
+- **Correção: os jogos gerados não somem mais ao ampliar ou reduzir a página.** Em certos tamanhos de janela (por exemplo, zoom do navegador em 200% numa tela grande, ou girar o tablet), a tela trocava do layout de computador para o de celular e os jogos recém-gerados e os campos preenchidos eram apagados. Agora eles permanecem, nas duas modalidades. Os jogos ainda não são guardados em lugar nenhum se você fechar a página: para guardar, use "Salvar".
+
 - **Meus jogos salvos: estrela do melhor jogo.** Depois de conferir uma carteira, uma pequena estrela aparece ao lado de "Conferido em ..." quando o melhor jogo fez prêmio: Lotofácil 11 a 15 pontos (bronze, bronze com brilho, prata, prata com brilho, ouro) e Mega-Sena quadra, quina e sena (bronze, prata, ouro). Abaixo disso não aparece nada. Ao tocar (ou focar pelo teclado) a estrela mostra o texto "Melhor jogo da carteira: N acertos". É só uma descrição do resultado; não indica nada sobre sorteios futuros.
 
 - **Análise de resultados: seletor de período.** Além de "Todo o período" (como antes), é possível ver os últimos 100 ou os últimos 50 sorteios. Nesses períodos curtos os gráficos mostram o número de sorteios e a linha do acaso, sem a faixa de variação nem os selos "igual / acima / abaixo do acaso", e um aviso lembra que o acaso varia muito em períodos curtos. A "Resposta curta" e os detalhes técnicos continuam sempre sobre todo o período. A escolha fica no endereço da página (`?periodo=50`).

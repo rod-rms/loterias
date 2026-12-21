@@ -237,7 +237,15 @@ function Overlay({ open, onClose, label, children, side }: { open: boolean; onCl
   );
 }
 
-function MobileChrome({ modalities, current, section, status, children }: { modalities: ModalityRegistryEntry[]; current: ModalityRegistryEntry | undefined; section: ModalitySection | null; status: DataStatus | null | "error"; children: ReactNode }) {
+/**
+ * The chrome around the page, for BOTH layouts. The page (`children`) must keep the same parent element type and the
+ * same position in the React tree whichever layout is active: if the parent swapped when the viewport crossed 1024 px
+ * (browser zoom 200% on a 1920 px screen is 960 CSS px), React would unmount the page and everything not saved yet,
+ * such as the generated games, would vanish (UI-FIX-001, DEC-031). So the only things that change are the siblings
+ * around that stable wrapper (sidebar on desktop; header, bottom tabs and overlays on mobile) and its class
+ * (`contents` on mobile, so it adds no box). Keep the slot order: [sidebar | header, page wrapper, bottom tabs].
+ */
+function ShellChrome({ isDesktop, modalities, current, section, status, children }: { isDesktop: boolean; modalities: ModalityRegistryEntry[]; current: ModalityRegistryEntry | undefined; section: ModalitySection | null; status: DataStatus | null | "error"; children: ReactNode }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
@@ -253,8 +261,7 @@ function MobileChrome({ modalities, current, section, status, children }: { moda
   const tabClass = (active: boolean) => `flex flex-1 flex-col items-center gap-0.5 py-2 text-xs ${active ? "text-ink-100" : "text-ink-300"}`;
   const closeSheet = () => setSheetOpen(false);
   const closeMore = () => setMoreOpen(false);
-  return (
-    <>
+  const mobileHeader = (
       <header className="sticky top-0 z-30 border-b border-ink-500 bg-ink-900">
         <div className="flex h-12 items-center justify-between px-4">
           <Link to="/" className="flex items-center" aria-label="LotoAtlas, página inicial">
@@ -276,9 +283,9 @@ function MobileChrome({ modalities, current, section, status, children }: { moda
           )}
         </div>
       </header>
-
-      {children}
-
+  );
+  const mobileBottom = (
+    <>
       <nav aria-label="Navegação principal" className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-500 bg-ink-900 pb-[env(safe-area-inset-bottom)]">
         <ul className="flex">
           {current &&
@@ -357,6 +364,13 @@ function MobileChrome({ modalities, current, section, status, children }: { moda
       </Overlay>
     </>
   );
+  return (
+    <div className={isDesktop ? "flex min-h-screen" : "contents"}>
+      {isDesktop ? <Sidebar modalities={modalities} current={current} section={section} status={status} /> : mobileHeader}
+      <div className={isDesktop ? "flex min-w-0 flex-1 flex-col" : "contents"}>{children}</div>
+      {isDesktop ? null : mobileBottom}
+    </div>
+  );
 }
 
 // ---- shell -----------------------------------------------------------------------------------------------------------
@@ -392,20 +406,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Pular para o conteúdo
       </a>
-      {isDesktop ? (
-        <div className="flex min-h-screen">
-          <Sidebar modalities={modalities} current={current} section={section} status={status} />
-          <div className="flex min-w-0 flex-1 flex-col">
-            {main}
-            <footer className="border-t border-ink-500 px-8 py-4 text-xs text-ink-300">Não afiliado à CAIXA · Uso destinado a maiores de 18 anos · Não é uma plataforma de apostas.</footer>
-          </div>
-        </div>
-      ) : (
-        <MobileChrome modalities={modalities} current={current} section={section} status={status}>
-          {main}
-          <footer className="px-4 pb-24 text-xs text-ink-300">Não afiliado à CAIXA · Uso destinado a maiores de 18 anos · Não é uma plataforma de apostas.</footer>
-        </MobileChrome>
-      )}
+      <ShellChrome isDesktop={isDesktop} modalities={modalities} current={current} section={section} status={status}>
+        {main}
+        <footer className={isDesktop ? "border-t border-ink-500 px-8 py-4 text-xs text-ink-300" : "px-4 pb-24 text-xs text-ink-300"}>
+          Não afiliado à CAIXA · Uso destinado a maiores de 18 anos · Não é uma plataforma de apostas.
+        </footer>
+      </ShellChrome>
     </div>
   );
 }
