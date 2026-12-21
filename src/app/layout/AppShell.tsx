@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { BarChart3, BookOpen, Bookmark, ChevronDown, Info, Layers, MoreHorizontal, PanelLeftClose, PanelLeftOpen, Ticket, X } from "lucide-react";
 import { loadDataStatus } from "../../shared/lib/dataLoaders";
-import { APP_VERSION } from "../../shared/lib/appVersion";
+import { APP_VERSION, BUILD_COMMIT } from "../../shared/lib/appVersion";
 import { SECTION_LABEL, SECTION_ORDER, modalityCssVars, sectionPath, useCurrentModality, useModalities, useModalityRegistry } from "../../shared/lib/modalityRegistry";
 import { useMediaQuery } from "../../shared/lib/useMediaQuery";
 import type { DataStatus, ModalityRegistryEntry, ModalitySection } from "../../shared/types";
@@ -175,13 +175,14 @@ function Sidebar({ modalities, current, section, status }: { modalities: Modalit
 
       <div className={`mt-auto border-t border-ink-500 py-3 ${collapsed ? "px-1" : "px-4"}`}>
         {collapsed ? (
-          <p className="text-center text-xs text-ink-300" title={`LotoAtlas v${APP_VERSION}`}>
+          <p className="text-center text-xs text-ink-300" title={`LotoAtlas v${APP_VERSION} · build ${BUILD_COMMIT}`}>
             v{APP_VERSION}
           </p>
         ) : (
           <>
             <Freshness modalities={modalities} status={status} />
             <p className="mt-3 text-xs text-ink-300">LotoAtlas v{APP_VERSION}</p>
+            <p data-testid="build-id" className="text-xs text-ink-300">build {BUILD_COMMIT}</p>
           </>
         )}
       </div>
@@ -351,6 +352,7 @@ function MobileChrome({ modalities, current, section, status, children }: { moda
         <div className="border-t border-ink-500 px-4 py-3">
           <Freshness modalities={modalities} status={status} compact />
           <p className="mt-3 text-xs text-ink-300">LotoAtlas v{APP_VERSION}</p>
+          <p data-testid="build-id" className="text-xs text-ink-300">build {BUILD_COMMIT}</p>
         </div>
       </Overlay>
     </>

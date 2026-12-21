@@ -57,6 +57,7 @@ describe("AppShell — LotoAtlas public brand", () => {
     renderShell();
     expect(screen.getAllByAltText("LotoAtlas").length).toBeGreaterThan(0);
     expect(screen.getByText(/^LotoAtlas v\d+\.\d+\.\d+/)).toBeInTheDocument();
+    expect(screen.getByTestId("build-id")).toHaveTextContent(/^build \S+$/);
     expect(screen.queryByText(/^Loterias v/)).not.toBeInTheDocument();
     expect(screen.queryByText("Organize. Analise. Confira.")).not.toBeInTheDocument();
     expect((await screen.findAllByText(/concurso/)).length).toBeGreaterThan(0); // freshness from status.json

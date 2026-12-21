@@ -22,3 +22,4 @@ export * from "./ResponsibleGamingNotice";
 export * from "./BackLink";
 export * from "./HistoricalContestNotice";
 export * from "./BetTicketPicker";
+export * from "./BestHitStar";

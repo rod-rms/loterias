@@ -4,6 +4,10 @@ Registro de mudanças voltadas ao usuário e à operação do produto. Não é u
 
 ## [Unreleased]
 
+- **Meus jogos salvos: estrela do melhor jogo.** Depois de conferir uma carteira, uma pequena estrela aparece ao lado de "Conferido em ..." quando o melhor jogo fez prêmio: Lotofácil 11 a 15 pontos (bronze, bronze com brilho, prata, prata com brilho, ouro) e Mega-Sena quadra, quina e sena (bronze, prata, ouro). Abaixo disso não aparece nada. Ao tocar (ou focar pelo teclado) a estrela mostra o texto "Melhor jogo da carteira: N acertos". É só uma descrição do resultado; não indica nada sobre sorteios futuros.
+
+- **Análise de resultados: seletor de período.** Além de "Todo o período" (como antes), é possível ver os últimos 100 ou os últimos 50 sorteios. Nesses períodos curtos os gráficos mostram o número de sorteios e a linha do acaso, sem a faixa de variação nem os selos "igual / acima / abaixo do acaso", e um aviso lembra que o acaso varia muito em períodos curtos. A "Resposta curta" e os detalhes técnicos continuam sempre sobre todo o período. A escolha fica no endereço da página (`?periodo=50`).
+
 - **Nova identidade visual.** O aplicativo passa a usar o novo logotipo e símbolo da LotoAtlas (menu lateral, barra superior no celular, ícone da aba, ícone de aplicativo e imagem ao compartilhar o link). Nenhuma mudança em funções, cálculos ou avisos.
 
 - **Novo visual e nova navegação.** Barra lateral no computador (recolhível) e abas na parte de baixo no celular, com a modalidade escolhida sempre à vista; o início virou um painel com o próximo concurso, o último resultado e os jogos aguardando resultado; fontes IBM Plex; menos caixas, números em destaque. Os endereços antigos continuam funcionando. A análise de resultados agora usa a modalidade escolhida na navegação. Nenhuma mudança nos cálculos, nas estratégias, nos dados ou nos avisos.

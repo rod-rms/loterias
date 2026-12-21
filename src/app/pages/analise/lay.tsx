@@ -58,11 +58,11 @@ function AxisLabels({ lo, hi, mid, format }: { lo: number; hi: number; mid?: num
   );
 }
 
-function ChanceLegend({ children }: { children: ReactNode }) {
+function ChanceLegend({ children, bandless = false }: { children: ReactNode; bandless?: boolean }) {
   return (
     <p className="mt-2 flex items-start gap-2 text-xs text-ink-200">
       <svg viewBox="0 0 22 12" className="mt-0.5 h-3 w-5 shrink-0" aria-hidden>
-        <rect x={0} y={0} width={22} height={12} fill={CHANCE} fillOpacity={0.2} />
+        {!bandless && <rect x={0} y={0} width={22} height={12} fill={CHANCE} fillOpacity={0.2} />}
         <line x1={11} x2={11} y1={0} y2={12} stroke={CHANCE} strokeWidth={2} />
       </svg>
       <span>{children}</span>
@@ -111,7 +111,7 @@ export function ShortAnswer({ a, period }: { a: ModalityAnalysis; period: Period
 
 const AXIS_A: Record<Modality, { lo: number; hi: number; mid: number }> = { lotofacil: { lo: 8, hi: 10, mid: 9 }, megasena: { lo: 0, hi: 1.2, mid: 0.6 } };
 
-export function AverageChart({ a }: { a: ModalityAnalysis }) {
+export function AverageChart({ a, short = false }: { a: ModalityAnalysis; short?: boolean }) {
   const unit = UNIT[a.modality];
   const ax = AXIS_A[a.modality];
   const x = scaleFor(ax.lo, ax.hi);
@@ -119,7 +119,11 @@ export function AverageChart({ a }: { a: ModalityAnalysis }) {
     <Card
       id="media"
       title={`${a.modality === "lotofacil" ? "Pontos" : "Acertos"} por jogo, em média`}
-      help={`Mostra quantos ${unit.plural}, em média, cada estratégia fez por jogo nos sorteios passados. A faixa verde é a variação normal do acaso: um ponto dentro dela é igual ao acaso. Isso não quer dizer que o resultado se repetirá nos próximos sorteios.`}
+      help={
+        short
+          ? `Mostra quantos ${unit.plural}, em média, cada estratégia fez por jogo nos sorteios do período escolhido. A linha verde é o acaso. Isso não quer dizer que o resultado se repetirá nos próximos sorteios.`
+          : `Mostra quantos ${unit.plural}, em média, cada estratégia fez por jogo nos sorteios passados. A faixa verde é a variação normal do acaso: um ponto dentro dela é igual ao acaso. Isso não quer dizer que o resultado se repetirá nos próximos sorteios.`
+      }
     >
       <ul className="space-y-3">
         {a.strategies.map((s) => (
@@ -128,19 +132,25 @@ export function AverageChart({ a }: { a: ModalityAnalysis }) {
               <span className="min-w-0 font-medium text-ink-100">{strategyLabel(s.strategyId)}</span>
               <span className="flex shrink-0 items-center gap-2">
                 <span className="font-mono text-base font-semibold tabular-nums">{fmt(s.meanHits.mean, 3)}</span>
-                <Badge kind={s.differenceVsReference} />
+                {!short && <Badge kind={s.differenceVsReference} />}
               </span>
             </div>
-            <Strip lo={ax.lo} hi={ax.hi} band={a.chanceBand} line={a.reference.meanHits} label={`${strategyLabel(s.strategyId)}: média de ${fmt(s.meanHits.mean, 3)} ${unit.plural} por jogo; acaso ${fmt(a.reference.meanHits, 3)}`}>
+            <Strip lo={ax.lo} hi={ax.hi} band={short ? null : a.chanceBand} line={a.reference.meanHits} label={`${strategyLabel(s.strategyId)}: média de ${fmt(s.meanHits.mean, 3)} ${unit.plural} por jogo; acaso ${fmt(a.reference.meanHits, 3)}`}>
               <circle cx={x(s.meanHits.mean)} cy={12} r={5} fill={NEUTRAL} stroke="#101729" strokeWidth={1.5} />
             </Strip>
           </li>
         ))}
       </ul>
       <AxisLabels lo={ax.lo} mid={ax.mid} hi={ax.hi} format={(v) => nf(v % 1 === 0 ? 0 : 1).format(v)} />
-      <ChanceLegend>
-        Linha verde: acaso ({fmt(a.reference.meanHits, 3)}). Faixa verde clara: variação normal do acaso para {a.meta.range.contestsCount} sorteios. A escala é fixa, para o ruído não parecer diferença.
-      </ChanceLegend>
+      {short ? (
+        <ChanceLegend bandless>
+          Linha verde: acaso ({fmt(a.reference.meanHits, 3)}), em {a.meta.range.contestsCount} sorteios. A escala é fixa, para o ruído não parecer diferença.
+        </ChanceLegend>
+      ) : (
+        <ChanceLegend>
+          Linha verde: acaso ({fmt(a.reference.meanHits, 3)}). Faixa verde clara: variação normal do acaso para {a.meta.range.contestsCount} sorteios. A escala é fixa, para o ruído não parecer diferença.
+        </ChanceLegend>
+      )}
     </Card>
   );
 }
@@ -150,7 +160,7 @@ export function AverageChart({ a }: { a: ModalityAnalysis }) {
 const PRIZE_NAMES: Record<number, string> = { 4: "Quadra", 5: "Quina", 6: "Sena" };
 const levelName = (m: Modality, lv: number) => (m === "megasena" ? PRIZE_NAMES[lv]! : `${lv}`);
 
-export function PrizeChart({ a }: { a: ModalityAnalysis }) {
+export function PrizeChart({ a, short = false }: { a: ModalityAnalysis; short?: boolean }) {
   const tickets = a.strategies[0]?.nTickets ?? 0;
   const lf = a.modality === "lotofacil";
   const expectedTotal = tickets * a.reference.prizeChance;
@@ -179,15 +189,15 @@ export function PrizeChart({ a }: { a: ModalityAnalysis }) {
                   <span className="font-medium text-ink-100">{strategyLabel(s.strategyId)}</span>
                   <span className="font-mono text-base font-semibold tabular-nums">{fmt(s.prize.per100, 3)} <span className="text-xs font-normal text-ink-200">em 100</span></span>
                 </div>
-                <Strip lo={0} hi={hiAxis} band={{ low: chancePer100 - half, high: chancePer100 + half }} line={chancePer100} label={`${strategyLabel(s.strategyId)}: ${fmt(s.prize.per100, 3)} jogos premiados a cada 100; acaso ${fmt(chancePer100, 3)}`}>
+                <Strip lo={0} hi={hiAxis} band={short ? null : { low: chancePer100 - half, high: chancePer100 + half }} line={chancePer100} label={`${strategyLabel(s.strategyId)}: ${fmt(s.prize.per100, 3)} jogos premiados a cada 100; acaso ${fmt(chancePer100, 3)}`}>
                   <circle cx={x(s.prize.per100)} cy={12} r={5} fill={NEUTRAL} stroke="#101729" strokeWidth={1.5} />
                 </Strip>
               </li>
             ))}
           </ul>
           <AxisLabels lo={0} mid={10} hi={hiAxis} format={(v) => String(v)} />
-          <ChanceLegend>
-            Linha verde: acaso ({fmt(chancePer100, 3)} a cada 100, ou seja, cerca de {countLabel(expectedTotal)} em {nf(0).format(tickets)} jogos). Faixa verde clara: variação normal do acaso.
+          <ChanceLegend bandless={short}>
+            Linha verde: acaso ({fmt(chancePer100, 3)} a cada 100, ou seja, cerca de {countLabel(expectedTotal)} em {nf(0).format(tickets)} jogos).{short ? "" : " Faixa verde clara: variação normal do acaso."}
           </ChanceLegend>
         </>
       ) : (
@@ -200,7 +210,7 @@ export function PrizeChart({ a }: { a: ModalityAnalysis }) {
           <caption className="mb-1 text-left text-ink-200">
             <span className="inline-flex items-center gap-1">
               Quantidade de jogos por {lf ? "pontos" : "prêmio"}, em {nf(0).format(tickets)} jogos por estratégia
-              <InfoHelp title="Faixa normal do acaso" body="Contagens dentro da faixa normal do acaso são o que o acaso sozinho produz." label="Ajuda sobre a faixa normal do acaso na tabela" />
+              {!short && <InfoHelp title="Faixa normal do acaso" body="Contagens dentro da faixa normal do acaso são o que o acaso sozinho produz." label="Ajuda sobre a faixa normal do acaso na tabela" />}
             </span>
           </caption>
           <thead>
@@ -215,13 +225,15 @@ export function PrizeChart({ a }: { a: ModalityAnalysis }) {
           </thead>
           <tbody>
             <tr className="font-medium" style={{ color: CHANCE }} data-testid="chance-row">
-              <td className="px-2 py-1">Ao acaso: esperado (normal: de A a B)</td>
+              <td className="px-2 py-1">{short ? "Ao acaso: esperado" : "Ao acaso: esperado (normal: de A a B)"}</td>
               {a.reference.prizeExpectedByLevel.map((p, i) => (
                 <td key={i} className="px-2 py-1 text-right font-mono tabular-nums">
                   {countLabel(p * tickets)}{" "}
-                  <span className="block whitespace-nowrap text-xs font-normal">
-                    {ranges[i]!.low}–{ranges[i]!.high}
-                  </span>
+                  {!short && (
+                    <span className="block whitespace-nowrap text-xs font-normal">
+                      {ranges[i]!.low}–{ranges[i]!.high}
+                    </span>
+                  )}
                 </td>
               ))}
             </tr>
@@ -231,7 +243,7 @@ export function PrizeChart({ a }: { a: ModalityAnalysis }) {
                 {s.prize.observed.map((c, i) => (
                   <td key={i} className="px-2 py-1 text-right font-mono tabular-nums">
                     {c}
-                    {(c < ranges[i]!.low || c > ranges[i]!.high) && (
+                    {!short && (c < ranges[i]!.low || c > ranges[i]!.high) && (
                       <span className="block text-xs font-normal text-amber-200">{c > ranges[i]!.high ? "acima" : "abaixo"}<span className="sr-only"> da variação normal do acaso</span></span>
                     )}
                   </td>
