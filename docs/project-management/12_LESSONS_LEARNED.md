@@ -99,3 +99,11 @@ O race assíncrono de setState pós-unmount detectado em `CarteirasPage.tsx` na 
 Uma instrução padrão passou a incluir "pode incluir o merge junto às instruções" para reduzir idas e voltas. O efeito colateral não foi imediato — as mudanças seguintes foram pequenas — mas eliminou silenciosamente a validação pessoal via preview que o product owner valorizava desse fluxo (vinda de sua experiência anterior com outra ferramenta de IA). Só ficou visível quando uma mudança maior (MEGA-ROLL-001) já estava prestes a ser mergeada sem essa validação.
 
 **Aprendizado:** "economizar tokens" e "manter um gate de aprovação humana em mudanças visíveis" são objetivos em tensão direta — quando um afeta o outro, o gate de aprovação vence por padrão. Formalizado em `DEC-022`.
+
+---
+
+## 13. Trocar o elemento pai da página por causa de um breakpoint recria a página
+
+O `AppShell` renderizava `isDesktop ? <div><Sidebar/>…{main}</div> : <MobileChrome>{main}</MobileChrome>`. Como o pai de `main` muda de tipo e de posição, ao cruzar 1024 px (zoom de 200% numa tela de 1920 px dá 960 px CSS, ou rotação de tablet, ou janela redimensionada) o React desmonta a página inteira e monta outra: os jogos gerados, que só existem no estado do componente, somem, e uma geração em andamento é cancelada. Os testes não pegavam porque o jsdom não tem `matchMedia` e sempre renderiza o layout de computador.
+
+**Aprendizado:** o conteúdo da página deve manter o mesmo pai e a mesma posição em todos os layouts; mude os irmãos ao redor ou o CSS, nunca o pai. Todo componente de layout que alterna variantes por `useMediaQuery` precisa de um teste com `matchMedia` controlável que verifica que o nó do filho e o seu estado sobrevivem à troca (`tests/app/appShellBreakpoint.test.tsx`, `tests/e2e/shell-breakpoint.spec.ts`).
