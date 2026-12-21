@@ -5,7 +5,7 @@
 
 | Campo | Valor |
 |---|---|
-| Última revisão | 2026-12-08 (incidente `DATA-002`, executor local, datasets e dívida técnica; demais seções não reauditadas) |
+| Última revisão | 2026-12-21 (`ANL-004`, `UI-COS-001` em produção; `DATA-003` em PR aberto; antes: incidente `DATA-002`, executor local, datasets e dívida técnica; demais seções não reauditadas) |
 | Repositório | https://github.com/rod-rms/loterias |
 | Produção | https://loterias-bkr.pages.dev/ |
 | `main` no momento da revisão | `3b345544506b3db45ddada61d716e6c81d019998` (o `main` real avança por commits automáticos de dataset e ledger) |
@@ -56,7 +56,9 @@ Em condições normais estes números avançam sozinhos (commits `data: update l
 
 ## PRs abertos
 
-Nenhum, no momento em que esta revisão foi escrita (verificado via `gh pr list`) — releia para confirmar, pois pode já ter avançado.
+PR #64 (`feat/data003-watchdog`): vigia independente da frescura dos dados (`DATA-003`, opção C, `DEC-030`); aguarda autorização de merge do product owner; o vigia só roda depois do merge. Verificado via `gh pr view` em 2026-12-21 — releia para confirmar.
+
+Mergeado em 2026-12-21: PR #63 (merge `bd2d886`): estrela do melhor jogo (`UI-COS-001`, ao lado do título da carteira), seletor de período da Análise (`ANL-004`, `DEC-029`), build no menu lateral e arquivamento de 3 documentos antigos. Em produção (estrela e linha de build verificadas em 2026-12-21); não marcado `DONE`.
 
 ## Item de desenvolvimento em andamento
 

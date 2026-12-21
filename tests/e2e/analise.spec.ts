@@ -52,3 +52,36 @@ test.describe("Análise de resultados (360 px, real artifacts)", () => {
     await expectNoHorizontalOverflow(page);
   });
 });
+
+test.describe("Seletor de período (ANL-004, 360 px)", () => {
+  for (const modalidade of ["lotofacil", "megasena"] as const) {
+    test(`${modalidade}: todo o período, últimos 100 e últimos 50, sem estouro horizontal, estado na URL`, async ({ page }) => {
+      const shots = process.env.PERIOD_SHOTS_DIR;
+      await page.goto(`/${modalidade}/analise`);
+      const selector = page.getByTestId("period-selector");
+      await expect(selector).toBeVisible();
+      await expect(selector.getByRole("radio", { name: "Todo o período" })).toBeChecked();
+      await expect(page.getByTestId("short-period-notice")).toHaveCount(0);
+      await expectNoHorizontalOverflow(page);
+      if (shots) await selector.screenshot({ path: `${shots}/periodo-${modalidade}-todo.png` });
+
+      for (const [label, value] of [["Últimos 100 sorteios", "100"], ["Últimos 50 sorteios", "50"]] as const) {
+        const radio = selector.getByRole("radio", { name: label });
+        if (await radio.isDisabled()) continue;
+        await selector.getByText(label, { exact: true }).tap();
+        await expect(radio).toBeChecked();
+        await expect(page).toHaveURL(new RegExp(`periodo=${value}`));
+        await expect(page.getByTestId("short-period-notice")).toContainText("Em períodos curtos o acaso varia muito");
+        await expect(page.getByTestId("period-caption")).toContainText(`n = ${value} sorteios`);
+        await expect(page.getByTestId("chart-media")).not.toContainText("Faixa verde");
+        await expectNoHorizontalOverflow(page);
+        if (shots) await page.screenshot({ path: `${shots}/periodo-${modalidade}-${value}.png`, fullPage: true });
+        await page.reload();
+        await expect(selector.getByRole("radio", { name: label })).toBeChecked();
+      }
+      await selector.getByText("Todo o período", { exact: true }).tap();
+      await expect(page.getByTestId("short-period-notice")).toHaveCount(0);
+      await expect(page).not.toHaveURL(/periodo=/);
+    });
+  }
+});

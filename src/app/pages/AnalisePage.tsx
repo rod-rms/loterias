@@ -1,16 +1,21 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Disclosure, ErrorState, ResponsibleGamingNotice } from "../../shared/components";
 import { loadBacktest } from "../../shared/lib/backtestLoader";
-import { analyzeBacktest, buildAnalysisExport, type ModalityAnalysis } from "../../shared/lib/backtestAnalysis";
+import { analyzeBacktest, buildAnalysisExport } from "../../shared/lib/backtestAnalysis";
 import { BUILD_COMMIT, APP_VERSION } from "../../shared/lib/appVersion";
 import { loadDataset } from "../../shared/lib/dataLoaders";
 import { loadLedgerSummary, type LedgerSummary } from "../../shared/lib/ledgerSummary";
+import { parsePeriodParam, windowBacktest, windowSize, type PeriodChoice } from "../../shared/lib/backtestWindow";
+import type { BacktestFile } from "../../shared/lib/backtestSchemas";
 import type { Modality } from "../../shared/types";
 import { AverageChart, LedgerCard, PrizeChart, ShortAnswer, SpreadChart } from "./analise/lay";
 import { TechnicalDetails } from "./analise/technical";
 import { periodFromDraws, strategyLabel } from "./analise/format";
+import { PeriodSelector } from "./analise/period";
 
-type LoadState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; analysis: ModalityAnalysis; period: ReturnType<typeof periodFromDraws> };
+type Draws = { contest: number; drawDate: string }[] | null;
+type LoadState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; file: BacktestFile; draws: Draws };
 type LedgerState = { lotofacil: LedgerSummary | "unavailable" | null; megasena: LedgerSummary | "unavailable" | null };
 
 function download(name: string, text: string, type: string) {
@@ -33,7 +38,7 @@ export function AnalisePage({ modality }: { modality: Modality }) {
     Promise.all([loadBacktest(modality), loadDataset(modality).catch(() => null)])
       .then(([file, dataset]) => {
         if (cancelled) return;
-        setState({ status: "ready", analysis: analyzeBacktest(file), period: periodFromDraws(dataset?.draws ?? null, file.range.from, file.range.to) });
+        setState({ status: "ready", file, draws: dataset?.draws ?? null });
       })
       .catch((err: unknown) => {
         if (!cancelled) setState({ status: "error", message: err instanceof Error ? err.message : "Falha ao carregar os dados." });
@@ -55,7 +60,35 @@ export function AnalisePage({ modality }: { modality: Modality }) {
     };
   }, []);
 
-  const analysis = state.status === "ready" ? state.analysis : null;
+  const [searchParams, setSearchParams] = useSearchParams();
+  const periodChoice = parsePeriodParam(searchParams.get("periodo"));
+  const setPeriodChoice = useCallback(
+    (next: PeriodChoice) =>
+      setSearchParams(
+        (cur) => {
+          const params = new URLSearchParams(cur);
+          if (next === "todo") params.delete("periodo");
+          else params.set("periodo", next);
+          return params;
+        },
+        { replace: true },
+      ),
+    [setSearchParams],
+  );
+
+  const file = state.status === "ready" ? state.file : null;
+  const analysis = useMemo(() => (file ? analyzeBacktest(file) : null), [file]);
+  const period = useMemo(() => (file ? periodFromDraws(state.status === "ready" ? state.draws : null, file.range.from, file.range.to) : null), [file, state]);
+  // A window larger than the artifact (or an invalid value) falls back to the full period.
+  const size = windowSize(periodChoice);
+  const effectiveChoice: PeriodChoice = file && size !== null && size > file.range.contestsCount ? "todo" : periodChoice;
+  const windowFile = useMemo(() => (file ? windowBacktest(file, windowSize(effectiveChoice)) : null), [file, effectiveChoice]);
+  const windowAnalysis = useMemo(() => (windowFile && windowFile !== file ? analyzeBacktest(windowFile) : analysis), [windowFile, file, analysis]);
+  const windowPeriod = useMemo(
+    () => (windowFile ? periodFromDraws(state.status === "ready" ? state.draws : null, windowFile.range.from, windowFile.range.to) : null),
+    [windowFile, state],
+  );
+  const short = effectiveChoice !== "todo";
   const exportPayload = useMemo(() => (analysis ? buildAnalysisExport(analysis) : null), [analysis]);
 
   return (
@@ -71,12 +104,21 @@ export function AnalisePage({ modality }: { modality: Modality }) {
       )}
       {state.status === "error" && <ErrorState title="Não foi possível mostrar a análise" message={state.message} />}
 
-      {analysis && state.status === "ready" && (
+      {analysis && windowAnalysis && windowFile && windowPeriod && period && state.status === "ready" && (
         <div className="space-y-6" data-testid="main-view">
-          <ShortAnswer a={analysis} period={state.period} />
-          <AverageChart a={analysis} />
-          <PrizeChart a={analysis} />
-          <SpreadChart a={analysis} />
+          <ShortAnswer a={analysis} period={period} />
+          <PeriodSelector
+            value={effectiveChoice}
+            onChange={setPeriodChoice}
+            fullContests={state.file.range.contestsCount}
+            period={windowPeriod}
+            windowContests={windowFile.range.contestsCount}
+            windowFrom={windowFile.range.from}
+            windowTo={windowFile.range.to}
+          />
+          <AverageChart a={windowAnalysis} short={short} />
+          <PrizeChart a={windowAnalysis} short={short} />
+          <SpreadChart a={windowAnalysis} />
           <LedgerCard ledger={ledger} />
         </div>
       )}

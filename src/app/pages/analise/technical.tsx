@@ -33,6 +33,7 @@ export function TechnicalDetails({ a, onExportCsv, onExportJson }: { a: Modality
         Unidade independente: o concurso (média dos 6 jogos da carteira). Intervalos de {pct(ANALYSIS_LEVEL, 0)} agrupados por concurso; marcador de diferença só com o intervalo ajustado por Bonferroni para {FAMILY_SIZE} comparações ({pct(a.chanceBand.level, 0)}) excluindo
         a média aleatória exata. n = {n} concursos.
       </p>
+      <p>Esta seção mostra sempre o período completo, com intervalos, qualquer que seja o período escolhido acima.</p>
 
       <Block
         title="Distribuição de acertos vs. distribuição hipergeométrica exata"
