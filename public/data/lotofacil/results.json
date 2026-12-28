@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "modality": "lotofacil",
   "source": "https://servicebus2.caixa.gov.br/portaldeloterias/api/lotofacil",
-  "importedAt": "2026-12-25T10:00:14.667Z",
-  "latestContest": 3863,
+  "importedAt": "2026-12-28T14:06:51.108Z",
+  "latestContest": 3864,
   "draws": [
     {
       "contest": 1,
@@ -81126,6 +81126,27 @@
         21,
         23,
         24
+      ]
+    },
+    {
+      "contest": 3864,
+      "drawDate": "2026-12-27",
+      "numbers": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        18,
+        19,
+        20,
+        22,
+        23
       ]
     }
   ]
